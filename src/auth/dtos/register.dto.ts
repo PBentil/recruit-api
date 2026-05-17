@@ -1,5 +1,5 @@
 import { IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, MinLength } from 'class-validator';
-import { Role } from '../../entities/user';
+import { Role } from '../../entities/enum';
 
 
 export class RegisterDto {

@@ -1,17 +1,9 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { AuthProvider, Role } from './enum';
+import { Job } from './job';
+import { Application } from './application';
+import { RefreshToken } from './refreshToken';
 
-
-export enum Role {
-  ADMIN = 'ADMIN',
-  CANDIDATE = 'CANDIDATE',
-  RECRUITER = 'RECRUITER',
-}
-
-export enum AuthProvider {
-  LOCAL = 'LOCAL',
-  GOOGLE = 'GOOGLE',
-  APPLE = 'APPLE',
-}
 
 @Entity()
 export class User {
@@ -50,4 +42,13 @@ export class User {
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+  @OneToMany(() => Job, (job) => job.recruiter, { onDelete: 'CASCADE' })
+  jobs: Job[];
+
+  @OneToMany(()=> Application, (app) => app.candidate)
+  applications: Application[];
+
+  @OneToMany(()=> RefreshToken,(rt) => rt.user)
+  refreshTokens : RefreshToken[];
 }

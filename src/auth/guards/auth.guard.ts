@@ -1,6 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable, SetMetadata } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport'
-import { Role } from '../../entities/user';
+import { Role } from '../../entities/enum';
 import { Reflector } from '@nestjs/core';
 import { Observable } from 'rxjs';
 

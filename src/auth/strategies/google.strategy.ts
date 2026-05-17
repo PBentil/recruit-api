@@ -7,7 +7,7 @@ import {
 } from 'passport-google-oauth20';
 
 import { AuthService } from '../auth.service';
-import { AuthProvider } from '../../entities/user';
+import { AuthProvider } from '../../entities/enum';
 
 @Injectable()
 export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
