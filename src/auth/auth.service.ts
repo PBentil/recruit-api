@@ -4,8 +4,9 @@ import { JwtService } from '@nestjs/jwt';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 
-import { AuthProvider, Role, User } from '../entities/user';
+import { User } from '../entities/user';
 import { RegisterDto } from './dtos/register.dto';
+import { AuthProvider, Role } from '../entities/enum';
 
 interface OAuthUserPayload {
   provider: AuthProvider;
@@ -27,6 +28,7 @@ export class AuthService {
   async register(dto: RegisterDto) {
     const email = dto.email.toLowerCase().trim();
 
+    // 1. Check if user already exists
     const exists = await this.userRepository.findOne({
       where: { email },
     });
@@ -35,11 +37,17 @@ export class AuthService {
       throw new BadRequestException('Email already registered');
     }
 
-    const role =
-      dto.role === Role.RECRUITER ? Role.CANDIDATE : dto.role ?? Role.CANDIDATE;
+    let role = Role.CANDIDATE;
+
+    if (dto.role === Role.RECRUITER) {
+      role = Role.RECRUITER;
+    }
+
+    if (dto.role === Role.ADMIN) {
+      role = Role.ADMIN;
+    }
 
     const hashedPassword = await bcrypt.hash(dto.password, 12);
-
     const user = this.userRepository.create({
       email,
       password: hashedPassword,

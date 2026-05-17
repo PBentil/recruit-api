@@ -4,7 +4,7 @@ import Strategy from 'passport-apple';
 import * as fs from 'fs';
 
 import { AuthService } from '../auth.service';
-import { AuthProvider } from '../../entities/user';
+import { AuthProvider } from '../../entities/enum';
 
 @Injectable()
 export class AppleStrategy extends PassportStrategy(Strategy, 'apple') {

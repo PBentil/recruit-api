@@ -1,5 +1,10 @@
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
+import { Job } from '../entities/job';
+import { InterviewSlot } from '../entities/interviewSlot';
+import { RefreshToken } from '../entities/refreshToken';
+import { User } from '../entities/user';
+import { Application } from '../entities/application';
 
 export const typeOrmConfig = TypeOrmModule.forRootAsync({
   inject: [ConfigService],
@@ -14,9 +19,13 @@ export const typeOrmConfig = TypeOrmModule.forRootAsync({
     password: config.get<string>('DB_PASSWORD'),
 
     database: config.get<string>('DB_NAME'),
-
-    autoLoadEntities: true,
-
+    entities :[
+      User,
+      Job,
+      Application,
+      InterviewSlot,
+      RefreshToken
+    ],
     synchronize: true,
   }),
 });
