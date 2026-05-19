@@ -1,23 +1,28 @@
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ForbiddenException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, ILike } from 'typeorm';
+
 import { Job } from '../entities/job';
-import { JobStatus, JobType } from '../entities/enum';
-import { CreateJobDto } from './dtos/create-job.dto';
 import { User } from '../entities/user';
+import { JobStatus, JobType } from '../entities/enum';
+
+import { CreateJobDto } from './dtos/create-job.dto';
 import { UpdateJobDto } from './dtos/update-job.dto';
 
 @Injectable()
 export class JobsService {
   constructor(
     @InjectRepository(Job)
-    private jobRepo: Repository<Job>,
+    private readonly jobRepo: Repository<Job>,
   ) {}
 
   // ─────────────────────────────────────────
   // PUBLIC SEARCH
   // ─────────────────────────────────────────
-
   async searchJobs(
     keyword?: string,
     location?: string,
@@ -61,22 +66,27 @@ export class JobsService {
   // ─────────────────────────────────────────
   // FIND BY ID
   // ─────────────────────────────────────────
-
   async findById(id: string) {
     const job = await this.jobRepo.findOne({
       where: { id },
       relations: ['recruiter'],
     });
 
-    if (!job) throw new NotFoundException(`Job not found: ${id}`);
+    if (!job) {
+      throw new NotFoundException(`Job not found: ${id}`);
+    }
+
     return job;
   }
 
   // ─────────────────────────────────────────
-  // CREATE JOB (Recruiter)
+  // CREATE JOB
   // ─────────────────────────────────────────
-
   async create(dto: CreateJobDto, recruiter: User) {
+    if (!recruiter?.id) {
+      throw new ForbiddenException('Invalid recruiter context');
+    }
+
     const job = this.jobRepo.create({
       ...dto,
       recruiterId: recruiter.id,
@@ -93,7 +103,6 @@ export class JobsService {
   // ─────────────────────────────────────────
   // UPDATE JOB
   // ─────────────────────────────────────────
-
   async update(id: string, dto: UpdateJobDto, recruiter: User) {
     await this.assertOwner(id, recruiter.id);
 
@@ -105,7 +114,6 @@ export class JobsService {
   // ─────────────────────────────────────────
   // DELETE JOB
   // ─────────────────────────────────────────
-
   async remove(id: string, recruiter: User) {
     await this.assertOwner(id, recruiter.id);
 
@@ -115,7 +123,6 @@ export class JobsService {
   // ─────────────────────────────────────────
   // MY JOBS
   // ─────────────────────────────────────────
-
   async getMyJobs(recruiter: User, page = 0, size = 10) {
     const [jobs, total] = await this.jobRepo.findAndCount({
       where: { recruiterId: recruiter.id },
@@ -137,7 +144,6 @@ export class JobsService {
   // ─────────────────────────────────────────
   // OWNER CHECK
   // ─────────────────────────────────────────
-
   private async assertOwner(jobId: string, recruiterId: string) {
     const job = await this.jobRepo.findOne({
       where: { id: jobId },
