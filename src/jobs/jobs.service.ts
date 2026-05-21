@@ -6,8 +6,8 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, ILike } from 'typeorm';
 
-import { Job } from '../entities/job';
-import { User } from '../entities/user';
+import { Job } from './entities/job';
+import { User } from '../auth/entities/user';
 import { JobStatus, JobType } from '../entities/enum';
 
 import { CreateJobDto } from './dtos/create-job.dto';

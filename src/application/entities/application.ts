@@ -8,10 +8,10 @@ import {
   UpdateDateColumn,
   Unique,
 } from 'typeorm';
-import { ApplicationStatus } from './enum';
-import { Job } from './job';
-import { User } from './user';
-import { InterviewSlot } from './interviewSlot';
+import { ApplicationStatus } from '../../entities/enum';
+import { Job } from '../../jobs/entities/job';
+import { User } from '../../auth/entities/user';
+import { InterviewSlot } from '../../entities/interviewSlot';
 
 
 @Entity('applications')

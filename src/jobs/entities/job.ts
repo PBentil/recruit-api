@@ -7,9 +7,9 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { JobStatus, JobType } from './enum';
-import { User } from './user';
-import { Application } from './application';
+import { JobStatus, JobType } from '../../entities/enum';
+import { User } from '../../auth/entities/user';
+import { Application } from '../../application/entities/application';
 
 
 @Entity('jobs')

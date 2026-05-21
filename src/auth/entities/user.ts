@@ -1,8 +1,8 @@
 import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
-import { AuthProvider, Role } from './enum';
-import { Job } from './job';
-import { Application } from './application';
-import { RefreshToken } from './refreshToken';
+import { AuthProvider, Role } from '../../entities/enum';
+import { Job } from '../../jobs/entities/job';
+import { Application } from '../../application/entities/application';
+import { RefreshToken } from '../../entities/refreshToken';
 
 
 @Entity()
