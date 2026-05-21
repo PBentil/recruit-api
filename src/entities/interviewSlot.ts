@@ -7,7 +7,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { InterviewSlotStatus, InterviewType } from './enum';
-import { Application } from './application';
+import { Application } from '../application/entities/application';
 
 @Entity('interview_slots')
 export class InterviewSlot {

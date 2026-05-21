@@ -5,7 +5,7 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { User } from './user';
+import { User } from '../auth/entities/user';
 
 @Entity('refresh_tokens')
 export class RefreshToken {

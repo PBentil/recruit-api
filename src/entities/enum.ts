@@ -26,6 +26,7 @@ export enum JobStatus {
 
 export enum ApplicationStatus {
   APPLIED = 'APPLIED',
+  PENDING = 'PENDING',
   REVIEWING = 'REVIEWING',
   SHORTLISTED = 'SHORTLISTED',
   REJECTED = 'REJECTED',

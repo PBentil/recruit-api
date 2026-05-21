@@ -4,7 +4,7 @@ import { JwtService } from '@nestjs/jwt';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 
-import { User } from '../entities/user';
+import { User } from './entities/user';
 import { RegisterDto } from './dtos/register.dto';
 import { AuthProvider, Role } from '../entities/enum';
 

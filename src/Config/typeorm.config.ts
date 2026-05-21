@@ -1,10 +1,10 @@
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
-import { Job } from '../entities/job';
+import { Job } from '../jobs/entities/job';
 import { InterviewSlot } from '../entities/interviewSlot';
 import { RefreshToken } from '../entities/refreshToken';
-import { User } from '../entities/user';
-import { Application } from '../entities/application';
+import { User } from '../auth/entities/user';
+import { Application } from '../application/entities/application';
 
 export const typeOrmConfig = TypeOrmModule.forRootAsync({
   inject: [ConfigService],

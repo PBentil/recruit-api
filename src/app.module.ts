@@ -10,6 +10,7 @@ import redisConfig from './Config/redis.config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { JobsModule } from './jobs/jobs.module';
+import { ApplicationModule } from './application/application.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { JobsModule } from './jobs/jobs.module';
     typeOrmConfig,
     AuthModule,
     JobsModule,
+    ApplicationModule,
   ],
   controllers: [AppController],
   providers: [AppService],
