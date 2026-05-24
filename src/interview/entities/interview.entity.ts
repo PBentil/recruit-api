@@ -6,8 +6,8 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { InterviewSlotStatus, InterviewType } from './enum';
-import { Application } from '../application/entities/application';
+import { Application } from '../../application/entities/application';
+import { InterviewSlotStatus, InterviewType } from '../../entities/enum';
 
 @Entity('interview_slots')
 export class InterviewSlot {

@@ -4,7 +4,6 @@ import {
 } from '@nestjs/common';
 import { JobsService } from './jobs.service';
 import { JwtAuthGuard, RolesGuard, Roles } from '../auth/guards/auth.guard';
-import { Module } from '@nestjs/common';
 import { JobType, Role } from '../entities/enum';
 import { CreateJobDto } from './dtos/create-job.dto';
 import { UpdateJobDto } from './dtos/update-job.dto';
