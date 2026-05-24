@@ -11,6 +11,9 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { JobsModule } from './jobs/jobs.module';
 import { ApplicationModule } from './application/application.module';
+import { InterviewModule } from './interview/interview.module';
+import { MailService } from './mail/mail.service';
+import { MailModule } from './mail/mail.module';
 
 @Module({
   imports: [
@@ -29,8 +32,10 @@ import { ApplicationModule } from './application/application.module';
     AuthModule,
     JobsModule,
     ApplicationModule,
+    InterviewModule,
+    MailModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, MailService],
 })
 export class AppModule {}

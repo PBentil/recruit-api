@@ -11,7 +11,7 @@ import {
 import { ApplicationStatus } from '../../entities/enum';
 import { Job } from '../../jobs/entities/job';
 import { User } from '../../auth/entities/user';
-import { InterviewSlot } from '../../entities/interviewSlot';
+import { InterviewSlot } from '../../interview/entities/interview.entity';
 
 
 @Entity('applications')
